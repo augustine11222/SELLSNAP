@@ -1,0 +1,247 @@
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #f8fafc;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 10% 20%, rgba(34, 197, 94, 0.05) 0%, transparent 50%),
+              radial-gradient(circle at 90% 80%, rgba(34, 197, 94, 0.05) 0%, transparent 50%);
+  z-index: 0;
+}
+
+.card {
+  width: 100%;
+  max-width: 440px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 32px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.05);
+  z-index: 1;
+  animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.imageContainer {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  background-color: #f1f5f9;
+  border-radius: 32px 32px 0 0;
+  overflow: hidden;
+}
+
+.image {
+  object-fit: cover;
+}
+
+.imagePlaceholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+}
+
+.details {
+  padding: 32px;
+}
+
+.header {
+  margin-bottom: 24px;
+}
+
+.sellerInfo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.avatar {
+  width: 24px;
+  height: 24px;
+  background-color: #22c55e;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sellerName {
+  font-size: 14px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+
+.price {
+  font-size: 28px;
+  font-weight: 800;
+  color: #22c55e;
+}
+
+.description {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #475569;
+  margin-bottom: 32px;
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.payButton {
+  width: 100%;
+  height: 56px;
+  background-color: #0f172a;
+  color: white;
+  border: none;
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.payButton:hover {
+  background-color: #1e293b;
+  transform: translateY(-2px);
+}
+
+.payButton:active {
+  transform: translateY(0);
+}
+
+.payButton:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.emailForm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: fadeIn 0.3s ease;
+}
+
+.emailLabel {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.emailInput {
+  height: 52px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.04s, background 0.04s;
+}
+
+.emailInput:hover {
+  background: hsl(158, 50%, 97%);
+}
+
+.emailInput:focus {
+  border-color: #22c55e;
+}
+
+.inputError {
+  border-color: #ef4444 !important;
+}
+
+.fieldError {
+  display: block;
+  font-size: 12px;
+  color: #ef4444;
+  margin-top: 4px;
+}
+
+.cancelLink {
+  background: none;
+  border: none;
+  color: #64748b;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.secureBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.lockIcon {
+  font-size: 14px;
+}
+
+.pageFooter {
+  margin-top: 48px;
+  font-size: 14px;
+  color: #94a3b8;
+  z-index: 1;
+}
+
+@media (max-width: 768px) {
+  .container { padding: 16px; }
+  .card { border-radius: 24px; }
+  .details { padding: 24px; }
+  .title { font-size: 20px; }
+  .price { font-size: 24px; }
+  .description { font-size: 14px; margin-bottom: 24px; }
+}
+
+@media (max-width: 480px) {
+  .container { padding: 12px; }
+  .card { border-radius: 20px; }
+  .details { padding: 20px; }
+  .imageContainer { height: auto; aspect-ratio: 4 / 3; }
+  .title { font-size: 18px; }
+  .price { font-size: 22px; }
+  .emailForm { gap: 6px; }
+  .emailInput { height: 48px; font-size: 16px; }
+  .payButton { height: 48px; font-size: 15px; }
+  .pageFooter { margin-top: 32px; }
+}

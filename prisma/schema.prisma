@@ -1,0 +1,143 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id                  String         @id @default(cuid())
+  name                String
+  email               String?        @unique
+  businessName        String
+  passwordHash        String?
+  onboardingCompleted Boolean        @default(false)
+  phoneNumber         String?
+  businessCategory    String?
+  businessDescription String?
+  businessAddress     String?
+  bankName            String?
+  bankCode            String?
+  accountNumber       String?
+  accountName         String?
+  kycStatus           String         @default("unverified")
+  bvn                 String?
+  bvnVerifiedAt       DateTime?
+  emailVerified       Boolean        @default(false)
+  emailVerifiedAt     DateTime?
+  createdAt           DateTime       @default(now())
+  products            Product[]
+  sessions            Session[]
+  payouts             Payout[]
+  chargebacks         Chargeback[]
+  oauthAccounts       OAuthAccount[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model OAuthAccount {
+  id                String   @id @default(cuid())
+  userId            String
+  provider          String
+  providerAccountId String
+  providerEmail     String?
+  providerUsername  String?
+  createdAt         DateTime @default(now())
+  user              User     @relation(fields: [userId], references: [id])
+
+  @@unique([provider, providerAccountId])
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  userId      String
+  name        String
+  description String
+  priceKobo   Int
+  imageUrl    String
+  slug        String   @unique
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id])
+  orders      Order[]
+}
+
+model Order {
+  id                   String       @id @default(cuid())
+  productId            String
+  buyerEmail           String?
+  buyerName            String?
+  amountKobo           Int
+  currency             String       @default("NGN")
+  txRef                String       @unique
+  status               OrderStatus  @default(pending)
+  transactionReference String?
+  createdAt            DateTime     @default(now())
+  product              Product      @relation(fields: [productId], references: [id])
+  payment              Payment?
+  chargebacks          Chargeback[]
+}
+
+model Payment {
+  id               String    @id @default(cuid())
+  orderId          String    @unique
+  gatewayReference String    @unique
+  status           String
+  paidAt           DateTime?
+  order            Order     @relation(fields: [orderId], references: [id])
+}
+
+model Payout {
+  id            String    @id @default(cuid())
+  userId        String
+  amountKobo    Int
+  status        String    @default("pending")
+  reference     String    @unique
+  paystackId    Int?
+  bankName      String
+  bankCode      String
+  accountNumber String
+  accountName   String
+  narration     String?
+  paidAt        DateTime?
+  createdAt     DateTime  @default(now())
+  user          User      @relation(fields: [userId], references: [id])
+}
+
+model Chargeback {
+  id             String   @id @default(cuid())
+  orderId        String
+  userId         String
+  transactionRef String
+  amountKobo     Int
+  reason         String?
+  status         String   @default("open")
+  paystackEvent  String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  order          Order    @relation(fields: [orderId], references: [id])
+  user           User     @relation(fields: [userId], references: [id])
+}
+
+model VerificationToken {
+  id         String    @id @default(cuid())
+  identifier String
+  token      String    @unique
+  type       String
+  expiresAt  DateTime
+  usedAt     DateTime?
+  createdAt  DateTime  @default(now())
+}
+
+enum OrderStatus {
+  pending
+  paid
+  failed
+}

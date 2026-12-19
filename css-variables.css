@@ -1,0 +1,107 @@
+:root {
+  /* LIGHT Theme Colors */
+  --color-primary: hsl(161, 59%, 50%);
+  --color-onPrimary: hsl(0, 0%, 100%);
+  --color-primaryContainer: hsl(159, 69%, 59%);
+  --color-onPrimaryContainer: hsl(164, 100%, 16%);
+  --color-secondary: hsl(163, 100%, 21%);
+  --color-onSecondary: hsl(0, 0%, 100%);
+  --color-secondaryContainer: hsl(155, 59%, 65%);
+  --color-onSecondaryContainer: hsl(162, 100%, 16%);
+  --color-tertiary: hsl(160, 30%, 31%);
+  --color-onTertiary: hsl(0, 0%, 100%);
+  --color-tertiaryContainer: hsl(156, 35%, 72%);
+  --color-onTertiaryContainer: hsl(161, 44%, 22%);
+  --color-background: hsl(158, 50%, 97%);
+  --color-onBackground: hsl(165, 16%, 10%);
+  --color-surface: hsl(158, 50%, 97%);
+  --color-onSurface: hsl(165, 16%, 10%);
+  --color-surfaceVariant: hsl(155, 19%, 87%);
+  --color-onSurfaceVariant: hsl(160, 9%, 26%);
+  --color-outline: hsl(157, 6%, 45%);
+  --color-outlineVariant: hsl(155, 100%, 98%);
+  --color-inverseSurface: hsl(165, 9%, 18%);
+  --color-inverseOnSurface: hsl(153, 27%, 94%);
+  --color-inversePrimary: hsl(159, 69%, 59%);
+  --color-surfaceDim: hsl(153, 11%, 85%);
+  --color-surfaceBright: hsl(158, 50%, 97%);
+  --color-surfaceContainerLowest: hsl(0, 0%, 100%);
+  --color-surfaceContainerLow: hsl(157, 29%, 95%);
+  --color-surfaceContainer: hsl(153, 23%, 92%);
+  --color-surfaceContainerHigh: hsl(158, 16%, 90%);
+  --color-surfaceContainerHighest: hsl(157, 13%, 88%);
+
+  /* Error Colors */
+  --color-error: hsl(4, 74%, 42%);
+  --color-onError: hsl(0, 0%, 100%);
+  --color-errorContainer: hsl(4, 84%, 82%);
+  --color-onErrorContainer: hsl(4, 81%, 30%);
+
+  /* Typography (Material Design 3 Scale) */
+  --font-display-large: 400 57px/64px "Inter";
+  --font-display-medium: 400 45px/52px "Inter";
+  --font-display-small: 400 36px/44px "Inter";
+  --font-headline-large: 400 32px/40px "Inter";
+  --font-headline-medium: 400 28px/36px "Inter";
+  --font-headline-small: 400 24px/32px "Inter";
+  --font-title-large: 500 22px/28px "Inter";
+  --font-title-medium: 500 16px/24px "Inter";
+  --font-title-small: 500 14px/20px "Inter";
+  --font-label-large: 500 14px/20px "Inter";
+  --font-label-medium: 500 12px/16px "Inter";
+  --font-label-small: 500 11px/16px "Inter";
+  --font-body-large: 400 16px/24px "Inter";
+  --font-body-medium: 400 14px/20px "Inter";
+  --font-body-small: 400 12px/16px "Inter";
+
+  /* Font Families */
+  --font-family-Inter1: "Inter";
+
+}
+
+[data-theme="dark"] {
+  /* DARK Theme Colors */
+  --color-primary: hsl(161, 59%, 50%);
+  --color-onPrimary: hsl(163, 100%, 11%);
+  --color-primaryContainer: hsl(164, 100%, 16%);
+  --color-onPrimaryContainer: hsl(158, 95%, 71%);
+  --color-secondary: hsl(155, 59%, 65%);
+  --color-onSecondary: hsl(162, 100%, 11%);
+  --color-secondaryContainer: hsl(162, 100%, 16%);
+  --color-onSecondaryContainer: hsl(154, 87%, 76%);
+  --color-tertiary: hsl(156, 35%, 72%);
+  --color-onTertiary: hsl(164, 93%, 11%);
+  --color-tertiaryContainer: hsl(161, 44%, 22%);
+  --color-onTertiaryContainer: hsl(155, 58%, 83%);
+
+  /* Error Colors — Dark */
+  --color-error: hsl(4, 84%, 82%);
+  --color-onError: hsl(4, 100%, 18%);
+  --color-errorContainer: hsl(4, 81%, 30%);
+  --color-onErrorContainer: hsl(4, 100%, 90%);
+
+  /* Backgrounds & Surfaces — Dark */
+  --color-background: hsl(165, 20%, 6%);
+  --color-onBackground: hsl(157, 13%, 88%);
+  --color-surface: hsl(165, 20%, 6%);
+  --color-onSurface: hsl(157, 13%, 88%);
+  --color-surfaceDim: hsl(165, 20%, 6%);
+  --color-surfaceBright: hsl(165, 8%, 22%);
+  --color-surfaceContainerLowest: hsl(165, 22%, 4%);
+  --color-surfaceContainerLow: hsl(165, 16%, 10%);
+  --color-surfaceContainer: hsl(165, 14%, 12%);
+  --color-surfaceContainerHigh: hsl(165, 11%, 16%);
+  --color-surfaceContainerHighest: hsl(165, 9%, 20%);
+
+  /* Surface Variant & Outline — Dark */
+  --color-surfaceVariant: hsl(160, 9%, 26%);
+  --color-onSurfaceVariant: hsl(155, 10%, 76%);
+  --color-outline: hsl(160, 5%, 55%);
+  --color-outlineVariant: hsl(160, 9%, 26%);
+
+  /* Inverse — Dark */
+  --color-inverseSurface: hsl(157, 13%, 88%);
+  --color-inverseOnSurface: hsl(165, 9%, 18%);
+  --color-inversePrimary: hsl(164, 100%, 21%);
+
+}
